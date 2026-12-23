@@ -11,7 +11,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Hamburger from "hamburger-react";
 import "./reviewstyle.css";
 import styled from "styled-components";
-import NavigationBar from "../components/navigationbar";
 import { getUserOrders, postReview } from "../http/reviewCalls";
 
 const Review = () => {
@@ -68,7 +67,6 @@ const Review = () => {
 	return (
 		<>
 			{/* RD Navbar*/}
-			<NavigationBar />
 
 			{didRedirect && <Redirect to="/" />}
 

@@ -1,0 +1,23 @@
+# MIBAiO
+
+> MIBAiO makes retrofit smart-home kits that add app control or automation to compatible lights, fans, and remote-controlled appliances you already own.
+
+The interactive room on the website simulates three upgrades. Use the individual product pages to check compatibility, installation, box contents, and listed prices. For availability, installation questions, and purchase inquiries, email contact@mibaio.in or use the WhatsApp link on the relevant product page.
+
+## Products
+
+- [Xtension 4C](https://www.mibaio.in/Xtension4C): A controller fitted behind compatible existing wall switches. Supports up to four connected appliances and includes fan-speed control in the MIBAiO app. Confirm switchboard space and the controller variant with an electrician.
+- [Smart Remote](https://www.mibaio.in/SmartRemote): An infrared controller for compatible air conditioners, TVs, and set-top boxes. Place it in the same room with a clear path to the appliance. Check the original remote and appliance model for compatibility.
+- [Sense+ Motion Sensor](https://www.mibaio.in/MotionSensor): A microwave motion sensor that switches on connected compatible lighting when it detects movement. Check the light fixture and electrical load before installation.
+
+## Demo and help
+
+- [Interactive smart room](https://www.mibaio.in/#room-demo): Try a simulated fan switch, AC remote, and motion-activated light in one room.
+- [Frequently asked questions](https://www.mibaio.in/faq): Answers about MIBAiO products, setup, and the app.
+- [Contact MIBAiO](https://www.mibaio.in/contact_us): General inquiries and registered office details. Email contact@mibaio.in.
+
+## Optional
+
+- [About MIBAiO](https://www.mibaio.in/about_us): Company background and milestones.
+- [Product brochure](https://www.mibaio.in/MIBAiO%20Brochure.pdf): Downloadable brochure.
+- [Returns and refunds](https://www.mibaio.in/returnnrefund): Return and refund policy.

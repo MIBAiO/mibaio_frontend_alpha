@@ -1,8 +1,7 @@
 // import { displayRazorpay } from "./helpers/paymentHelper";
-import axios from "axios";
+import api from "../http/apis";
 import temp from "./helpers/temp.svg";
 import React, { useEffect, useRef, useState } from "react";
-import NavigationBar from "../components/navigationbar";
 import {
     CODPaymentCall,
     createOrder,
@@ -17,7 +16,6 @@ import {
     uploadShippingDetails,
 } from "../http/apis";
 import CheckoutForm from "../components/CheckoutForm";
-import CustomFooter from "../components/customfooter";
 import {
     deleteOrder,
     paymentSuccessCallback,
@@ -28,7 +26,7 @@ import { toast } from "react-toastify";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import PayMethod from "./PayMethod";
 import Lottie from "react-lottie";
-import * as checkoutAnimation from "../assets/lottie/checkout.json";
+import checkoutAnimation from "../assets/lottie/checkout.json";
 
 const Checkout = () => {
     const [cartCalculation, setCartCalculation] = useState({
@@ -292,9 +290,7 @@ const Checkout = () => {
         // creating a new order
 
         // `http://15.206.27.190:5500/payment/orders/${orderId}`
-        const result = await axios.post(
-            `https://mibaio.in:5500/payment/orders/${orderId}`
-        );
+        const result = await api.post(`/payment/orders/${orderId}`);
         // const result = await axios.post(
         //     `http://localhost:5500/payment/orders/${orderId}`
         // );
@@ -360,7 +356,6 @@ const Checkout = () => {
                     {/* FScreen*/}
                     <section className="section page-header-3 header-section header-offset">
                         {/* RD Navbar*/}
-                        <NavigationBar />
                         <div
                             id="belownavbar"
                             className="d-flex justify-content-center align-items-center flex-column box-custom-4 bg-default"
@@ -877,7 +872,6 @@ const Checkout = () => {
                             </div>
                         </div>
                     </section>
-                    <CustomFooter />
                 </div>
                 {/* <div className="snackbars" id="form-output-global" /> */}
             </div>

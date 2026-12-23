@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import CustomFooter from "../components/customfooter";
-import NavigationBar from "../components/navigationbar";
 import { requestResetPassword } from "../http/apis";
 import { Toaster, toast } from "react-hot-toast";
 import "../login/login.css";
@@ -44,7 +42,6 @@ const RequestResetPassword = () => {
 
     return (
         <>
-            {/* <NavigationBar /> */}
             <Toaster
                 position="top-center"
                 reverseOrder={false}

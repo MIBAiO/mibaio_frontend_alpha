@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import "./PayMethod.css";
-import NavigationBar from "../components/navigationbar";
 import "./style.css";
 import Input from "../components/Input";
 import CheckoutAddressForm from "../components/CheckoutAddressForm";

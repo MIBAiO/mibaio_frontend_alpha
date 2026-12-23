@@ -5,7 +5,6 @@ import { register } from "../http/apis";
 import { Redirect, useHistory } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import NavigationBar from "../components/navigationbar";
 import "../login/login.css";
 import { Toaster, toast } from "react-hot-toast";
 const RegisterWithEmail = () => {
@@ -167,7 +166,6 @@ const RegisterWithEmail = () => {
             {redirected && (
                 <Redirect to={{ pathname: "/validate", state: { email } }} />
             )}
-            {/* <NavigationBar /> */}
             <Toaster
                 position="top-center"
                 reverseOrder={false}

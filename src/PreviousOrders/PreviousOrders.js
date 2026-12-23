@@ -1,7 +1,5 @@
 import React, { useEffect } from "react";
 import { useState } from "react";
-import CustomFooter from "../components/customfooter";
-import NavigationBar from "../components/navigationbar";
 import { getAllOrders } from "../http/apis";
 
 const PreviousOrders = () => {
@@ -17,7 +15,6 @@ const PreviousOrders = () => {
     return (
         <>
             <div className="page">
-                <NavigationBar />
                 {orders.map((order) => (
                     <section id="cart-page">
                         <form>
@@ -41,7 +38,7 @@ const PreviousOrders = () => {
                                                             <div className="td_item item_img">
                                                                 <img
                                                                     className="model_pic"
-                                                                    src="/images/product1/Sample1.png"
+                                                                    src="/images/cart.svg"
                                                                 />
                                                             </div>
                                                             <div className="td_item item_name">
@@ -258,7 +255,7 @@ const PreviousOrders = () => {
                                                     <div className="td_item item_img">
                                                         <img
                                                             className="model_pic"
-                                                            src="/images/product1/Sample1.png"
+                                                            src="/images/cart.svg"
                                                         />
                                                     </div>
                                                     <div className="td_item item_name">
@@ -317,7 +314,6 @@ const PreviousOrders = () => {
                         </section>
                     </form>
                 </section> */}
-                <CustomFooter />
             </div>
         </>
     );

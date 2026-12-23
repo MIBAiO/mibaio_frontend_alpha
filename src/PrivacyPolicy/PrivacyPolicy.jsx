@@ -1,12 +1,10 @@
 import React from "react";
-import CustomFooter from "../components/customfooter";
 import PageHeadder from "../components/PageHeadder";
 
 const PrivacyPolicy = () => {
     return (
         <div className="page">
             <section className="section page-header-2 header-section">
-                {/* <NavigationBar /> */}
                 <PageHeadder
                     quote="Our Privacy Policy"
                     showYouAre={false}
@@ -422,7 +420,6 @@ const PrivacyPolicy = () => {
                     </a>
                 </div>
             </section>
-            <CustomFooter />
         </div>
     );
 };

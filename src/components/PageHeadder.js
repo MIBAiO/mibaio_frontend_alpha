@@ -1,6 +1,5 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import NavigationBar from "./navigationbar";
 
 export default function PageHeadder({
     quote = "",
@@ -10,14 +9,20 @@ export default function PageHeadder({
     path = [],
     ...props
 }) {
+    if (!showYouAre && !showPath) {
+        return (
+            <section className="showcase-container legacy-page-heading" id="header-id">
+                <h1>{quote}</h1>
+                {info && <p>{info}</p>}
+            </section>
+        );
+    }
+
     return (
         <section
             className="section page-header-3 header-section header-offset"
             id="header-id"
         >
-            {/* RD Navbar*/}
-            <NavigationBar />
-
             <div id="belownavbar" className="box-custom-4 bg-default">
                 {showYouAre && (
                     <>
@@ -127,20 +132,6 @@ export default function PageHeadder({
                 )}
                 {/* <div class="breadcrumbs-custom-main-2 bg-default"> */}
                 {/* <div class="justify-content-center align-items-center"> */}
-                {!showYouAre && !showPath && (
-                    <div class="container d-flex flex-column justify-content-center align-items-center">
-                        <div class="d-flex flex-column justify-content-center align-items-center">
-                            <h3 class="text-white breadcrumbs-custom-title-2">
-                                {quote}
-                            </h3>
-                            {info && (
-                                <p class="breadcrumbs-custom-text-2 big text-light">
-                                    {info}
-                                </p>
-                            )}
-                        </div>
-                    </div>
-                )}
                 {/* </div> */}
                 {/* </div> */}
                 {/* <div className="w-100 d-flex justify-content-center align-items-center">

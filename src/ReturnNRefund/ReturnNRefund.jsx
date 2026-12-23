@@ -1,13 +1,11 @@
 import React from "react";
 import { Col, Nav, Row, Tab } from "react-bootstrap";
-import CustomFooter from "../components/customfooter";
 import PageHeadder from "../components/PageHeadder";
 
 const ReturnNRefund = () => {
     return (
         <div className="page">
             <section className="section page-header-1 header-section">
-                {/* <NavigationBar /> */}
                 <PageHeadder
                     quote="Return & Refund"
                     showYouAre={false}
@@ -716,7 +714,6 @@ const ReturnNRefund = () => {
                     </a>
                 </div>
             </section>
-            <CustomFooter />
         </div>
     );
 };

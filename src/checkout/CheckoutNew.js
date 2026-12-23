@@ -1,8 +1,7 @@
 // import { displayRazorpay } from "./helpers/paymentHelper";
-import axios from "axios";
+import api from "../http/apis";
 import temp from "./helpers/temp.svg";
 import React, { useEffect, useRef, useState } from "react";
-import NavigationBar from "../components/navigationbar";
 import {
     CODPaymentCall,
     createOrder,
@@ -14,7 +13,6 @@ import {
     uploadBillingDetails,
 } from "../http/apis";
 import CheckoutForm from "../components/CheckoutForm";
-import CustomFooter from "../components/customfooter";
 import {
     addOrder,
     deleteOrder,
@@ -351,17 +349,7 @@ const CheckoutNew = () => {
             return;
         }
 
-        // creating a new order
-
-        //Production
-        // const result = await axios.post(
-        //     `https://mibaio.in:5500/payment/orders/${orderId}`
-        // );
-
-        //Development
-        const result = await axios.post(
-            `http://localhost:5500/payment/orders/${orderId}`
-        );
+        const result = await api.post(`/payment/orders/${orderId}`);
 
         console.log("****/*/*/*//*Order Data: ")
         console.log(result.data);
@@ -431,7 +419,6 @@ const CheckoutNew = () => {
                     position="top-center"
                     reverseOrder={false}
                 />
-                <NavigationBar />
                 <div className="container mx-auto py-3 checkout-page-1">
                     <div className="checkout-header  mt-3 mb-2 d-flex flex-column flex-md-row justify-content-between">
                         <h5 className="check-headline">Checkout</h5>

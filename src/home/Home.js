@@ -6,8 +6,7 @@ import React, { useRef, useEffect, useState } from "react";
 import styled from "styled-components";
 import AOS from "aos";
 import Typewriter from "typewriter-effect";
-import { loadAnimation } from "lottie-web";
-import { defineLordIconElement } from "lord-icon-element";
+import LordIcon from "../components/LordIcon";
 import ModalVideo from "react-modal-video";
 import "react-modal-video/css/modal-video.css";
 import "aos/dist/aos.css";
@@ -42,7 +41,6 @@ const Home = (props) => {
     useEffect(() => {
         AOS.init();
         AOS.refresh();
-        defineLordIconElement(loadAnimation);
     }, []);
 
     useEffect(() => {
@@ -225,8 +223,7 @@ const Home = (props) => {
                                             </div>
                                         </div>
                                         <div className="iphone-frame-4-next element-process brochureText">
-                                            <script src="https://cdn.lordicon.com/lusqsztk.js"></script>
-                                            <lord-icon
+                                            <LordIcon
                                                 src="https://cdn.lordicon.com/wxnxiano.json"
                                                 trigger="loop-on-hover"
                                                 delay="175"
@@ -236,10 +233,10 @@ const Home = (props) => {
                                                     width: "40px",
                                                     height: "40px",
                                                 }}
-                                            ></lord-icon>
+                                            />
                                             {/* <span className="icon icon-lg linearicons-envelope" /> */}
                                             <a
-                                                href="MIBAiO Brochure.pdf"
+                                                href="/MIBAiO%20Brochure.pdf"
                                                 target="_blank"
                                             >
                                                 <h5 className="text-white iphone-frame-4-next-text">
@@ -571,8 +568,8 @@ const Home = (props) => {
                                 >
                                     <div className="icon-box">
                                         <div className="icon">
-                                            <a href="#Security">
-                                                <lord-icon
+                                            <a href="#Security" aria-label="Automation">
+                                                <LordIcon
                                                     src="https://cdn.lordicon.com/kbtmbyzy.json"
                                                     trigger="loop"
                                                     colors="primary:#ffffff,secondary:#4af0ba"
@@ -581,7 +578,7 @@ const Home = (props) => {
                                                         width: "50px",
                                                         height: "50px",
                                                     }}
-                                                ></lord-icon>
+                                                />
                                             </a>
                                         </div>
                                         <h4 style={{ color: "#BDD4E7" }}>
@@ -602,9 +599,8 @@ const Home = (props) => {
                                 >
                                     <div className="icon-box">
                                         <div className="icon">
-                                            <a href="#Voice">
-                                                <script src="https://cdn.lordicon.com/libs/mssddfmo/lord-icon-2.1.0.js"></script>
-                                                <lord-icon
+                                            <a href="#Voice" aria-label="Voice control">
+                                                <LordIcon
                                                     src="https://cdn.lordicon.com/fpipqhrr.json"
                                                     trigger="loop"
                                                     colors="primary:#ffffff,secondary:#4af0ba"
@@ -614,7 +610,7 @@ const Home = (props) => {
                                                         width: "50px",
                                                         height: "50px",
                                                     }}
-                                                ></lord-icon>
+                                                />
                                             </a>
                                         </div>
                                         <h4 style={{ color: "#BDD4E7" }}>
@@ -642,9 +638,8 @@ const Home = (props) => {
                                 >
                                     <div className="icon-box">
                                         <div className="icon">
-                                            <a href="#MMC">
-                                                <script src="https://cdn.lordicon.com/libs/mssddfmo/lord-icon-2.1.0.js"></script>
-                                                <lord-icon
+                                            <a href="#MMC" aria-label="Energy savings">
+                                                <LordIcon
                                                     className="lord"
                                                     src="https://cdn.lordicon.com/gaqzgxto.json"
                                                     trigger="loop"
@@ -654,7 +649,7 @@ const Home = (props) => {
                                                         width: "50px",
                                                         height: "50px",
                                                     }}
-                                                ></lord-icon>
+                                                />
                                             </a>
                                         </div>
                                         <h4 style={{ color: "#BDD4E7" }}>
@@ -674,9 +669,8 @@ const Home = (props) => {
                                 >
                                     <div className="icon-box">
                                         <div className="icon">
-                                            <a href="#Surge">
-                                                <script src="https://cdn.lordicon.com/xdjxvujz.js"></script>
-                                                <lord-icon
+                                            <a href="#Surge" aria-label="Share access">
+                                                <LordIcon
                                                     src="https://cdn.lordicon.com/iswjnpyk.json"
                                                     trigger="loop"
                                                     colors="primary:#ffffff,secondary:#4af0ba"
@@ -686,7 +680,7 @@ const Home = (props) => {
                                                         width: "50px",
                                                         height: "50px",
                                                     }}
-                                                ></lord-icon>
+                                                />
                                             </a>
                                         </div>
                                         <h4 style={{ color: "#BDD4E7" }}>
@@ -1458,7 +1452,7 @@ const Home = (props) => {
                                                 <div className="pt-classic-footer">
                                                     <a
                                                         className="button button-default-outline button-icon button-icon-right button-winona font-weight-regular"
-                                                        href="/#/SmartRemote"
+                                                        href="/SmartRemote"
                                                     >
                                                         <div className="content-original">
                                                             <span className="icon mdi mdi-arrow-right" />
@@ -1554,7 +1548,7 @@ const Home = (props) => {
                                                 <div className="pt-classic-footer">
                                                     <a
                                                         className="button button-secondary button-shadow button-icon button-icon-right button-winona font-weight-regular"
-                                                        href="/#/Xtension4C"
+                                                        href="/Xtension4C"
                                                     >
                                                         <div className="content-original">
                                                             <span className="icon mdi mdi-arrow-right" />
@@ -1630,7 +1624,7 @@ const Home = (props) => {
                                                 <div className="pt-classic-footer">
                                                     <a
                                                         className="button button-default-outline button-icon button-icon-right button-winona font-weight-regular"
-                                                        href="/#/MotionSensor"
+                                                        href="/MotionSensor"
                                                     >
                                                         <div className="content-original">
                                                             <span className="icon mdi mdi-arrow-right" />

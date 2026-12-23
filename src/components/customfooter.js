@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { useState } from "react";
 import { Link, Redirect } from "react-router-dom";
 import { logUserOut, subscribeToNewsletter } from "../http/apis";
+import { servicesEnabled } from "../http/serviceConfig";
+import { copyrightYear } from "../showcase/siteInfo";
 import Cookies from "js-cookie";
 import { toast } from "react-toastify";
 import { ToastContainer } from "react-bootstrap";
@@ -12,19 +14,12 @@ const CustomFooter = () => {
 	const [didRedirect, setDidRedirect] = useState(false);
 
 	const handleSubscribe = async (e) => {
-		toast.success("Subscribed to newsletter", {
-			position: "top-right",
-			autoClose: 5000,
-			hideProgressBar: false,
-			closeOnClick: true,
-			pauseOnHover: true,
-			draggable: true,
-			progress: undefined,
-		});
+		e.preventDefault();
+		if (!servicesEnabled) return;
 		try {
-			e.preventDefault();
-			// await subscribeToNewsletter(email);
+			await subscribeToNewsletter(email);
 			setEmail("");
+			toast.success("Subscribed to newsletter");
 		} catch (err) {
 			toast.error("Check your internet connection", {
 				position: "top-right",
@@ -44,7 +39,7 @@ const CustomFooter = () => {
 	};
 
 	useEffect(() => {
-		if (Cookies.get("accessToken")) {
+		if (servicesEnabled && Cookies.get("accessToken")) {
 			setIsLoggedIn(true);
 		}
 	}, []);
@@ -154,7 +149,7 @@ const CustomFooter = () => {
 								<div className="col-sm-7 col-lg-3 col-xl-2">
 									<a
 										className="brand"
-										href="https://mibaio.in/#"
+										href="/"
 									>
 										<img
 											src="images/logo-default-96x32.png"
@@ -175,7 +170,7 @@ const CustomFooter = () => {
 											the best home automation solutions.
 										</span>
 									</p>
-									{!isLoggedIn && (
+									{servicesEnabled && !isLoggedIn && (
 										<Link
 											to="/login"
 											className="button button-color-8 button-winona text-black wow fadeIn"
@@ -191,7 +186,7 @@ const CustomFooter = () => {
 											</div>
 										</Link>
 									)}
-									{isLoggedIn && (
+									{servicesEnabled && isLoggedIn && (
 										<div
 											className="button button-color-8 button-winona text-black wow fadeIn"
 											style={{
@@ -330,7 +325,7 @@ const CustomFooter = () => {
 						<div className="container">
 							<p className="text-white-50 rights">
 								<span>©&nbsp;</span>
-								<span className="copyright-year">2024</span>
+								<span className="copyright-year">{copyrightYear}</span>
 								<span>&nbsp;</span>
 								<span>MIBAiO</span>
 								<span>.&nbsp;</span>

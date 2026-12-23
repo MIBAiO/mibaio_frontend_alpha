@@ -1,7 +1,6 @@
-import { REACT_APP_API_URL, login, loginGoogleOAuth } from "../http/apis";
+import { login, loginGoogleOAuth } from "../http/apis";
 import { useState } from "react";
 import { Link, Redirect } from "react-router-dom";
-import NavigationBar from "../components/navigationbar";
 import "./login.css";
 import { useGoogleLogin } from "@react-oauth/google";
 import GoogleIcon from "../assets/svg/GoogleIcon";
@@ -125,7 +124,6 @@ const Login = () => {
     return (
         <>
             {/* RD Navbar*/}
-            {/* <NavigationBar /> */}
             {!validated && (
                 <Redirect to={{ pathname: "/validate", state: { email } }} />
             )}

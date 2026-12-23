@@ -15,8 +15,6 @@ import {
     getProductsInCart,
     updateCartItem,
 } from "../http/apis";
-import NavigationBar from "../components/navigationbar";
-import CustomFooter from "../components/customfooter";
 import PageHeadder from "../components/PageHeadder";
 import "./style.css"
 import { IoTrashBin, IoTrashSharp } from "react-icons/io5";
@@ -260,7 +258,6 @@ const CartNew = () => {
                     position="top-center"
                     reverseOrder={false}
                 />
-                <NavigationBar />
                 {cartItems.length === 0 ? (
                     <section className="section section-md container pt-4">
                         <div className="container">
@@ -517,7 +514,6 @@ const CartNew = () => {
 
 
                     {/* Subscribe to Get Notified!*/}
-                    <CustomFooter />
                 </div>)}
 
                 <div className="snackbars" id="form-output-global" />

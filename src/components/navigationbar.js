@@ -17,6 +17,7 @@ import Cookies from "js-cookie";
 import { getProductsInCart } from "../http/cartCalls";
 import "./navstyle.css"
 import { logUserOut, refresh } from "../http/apis";
+import { servicesEnabled } from "../http/serviceConfig";
 import { toast } from "react-hot-toast";
 library.add(faIdCard, fas);
 
@@ -48,6 +49,7 @@ const NavigationBar = () => {
 	// ------------------------------------------------------------------------  
 
 	useEffect(() => {
+		if (!servicesEnabled) return;
 		if (Cookies.get("accessToken")) {
 			setIsLoggedIn(true);
 		} else {
@@ -400,11 +402,13 @@ const NavigationBar = () => {
 					</Navbar.Collapse>
 					{/* Profile icon */}
 
+					{servicesEnabled && <>
 					<Nav className="order-2 order-md-0">
 						<div className="dropdown" style={{ marginRight: "15px" }}>
 							<button
 								className="icon icon-sm link-social-2 mdi mdi-account-circle"
 								type="button"
+								aria-label="Account"
 								data-bs-toggle="dropdown"
 								aria-expanded="false"
 								id="cart-size-1"
@@ -426,7 +430,7 @@ const NavigationBar = () => {
 										</Link>
 									</li>
 									<li>
-										<Link className="dropdown-item" to="">
+										<Link className="dropdown-item" to="/orders">
 											My Orders
 										</Link>
 									</li>
@@ -451,6 +455,7 @@ const NavigationBar = () => {
 									className="icon icon-sm link-social-2 mdi mdi-cart-outline cart-icon"
 									id="cart-size-1"
 									to="/cart"
+									aria-label="Cart"
 								>
 									<span className="add-xs" id="cart-no">
 										{cartCount}
@@ -459,6 +464,7 @@ const NavigationBar = () => {
 							</div>
 						</div>
 					</Nav>
+					</>}
 					<Nav>
 						<div className="rd-navbar-element rd-navbar-element_right" >
 							<div id="google_translate_element"></div>
@@ -492,18 +498,6 @@ const NavigationBar = () => {
 
 									</li>
 								</div>
-								<li>
-									<a
-										className="icon icon-sm link-social-2 mdi mdi-cart-outline mr-2"
-										id="cart-size"
-										href="#"
-									>
-										<span className="add-xs" id="cart-no">
-											0
-										</span>
-									</a>
-								</li>
-
 							</ul>
 						</div>
 					</Nav>
