@@ -121,7 +121,7 @@ const Home = (props) => {
     });
 
     // App Video
-    useEffect(()=>{
+    useEffect(() => {
         let options = {
             rootMargin: "50px",
             // threshold: [0.5, 0.75]
@@ -136,10 +136,10 @@ const Home = (props) => {
                 }
             });
         };
-        const observer = new IntersectionObserver(handlePlay,options);
+        const observer = new IntersectionObserver(handlePlay, options);
         observer.observe(appVideoRef.current);
         console.log("Observer");
-    },[])
+    }, [])
     // ----------------------------------------------------------------------------------
     return (
         <>
