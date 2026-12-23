@@ -1,3 +1,4 @@
+import PageHeadder from "../components/PageHeadder";
 import { Link } from "react-router-dom";
 // import { Link } from 'react-router-dom';
 import { Navbar, Nav, Container, NavDropdown } from "react-bootstrap";
@@ -7,8 +8,6 @@ import Hamburger from "hamburger-react";
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import team1 from "./team1.jpg";
-import NavigationBar from "../components/navigationbar";
-import CustomFooter from "../components/customfooter";
 import WOW from "wowjs";
 
 const OurTeam = () => {
@@ -32,34 +31,7 @@ const OurTeam = () => {
           </div>
         </div> */}
             <div className="page">
-                <section className="section page-header-3 header-section">
-                    {/* RD Navbar*/}
-                    <NavigationBar />
-                </section>
-                <section className="breadcrumbs-custom section-gray wow fadeInDown">
-                    <div className="breadcrumbs-custom-main bg-default">
-                        <div className="container">
-                            <div className="row justify-content-center">
-                                <div className="col-xl-9">
-                                    <h3 className="text-white breadcrumbs-custom-title">
-                                        Meet our team
-                                    </h3>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="breadcrumbs-custom-aside text-white">
-                            <ul className="breadcrumbs-custom-path">
-                                <li>
-                                    <a href="index.html">Home</a>
-                                </li>
-                                <li>
-                                    <a href="about-us.html">About</a>
-                                </li>
-                                <li className="active text-white">Our Team</li>
-                            </ul>
-                        </div>
-                    </div>
-                </section>
+                <PageHeadder quote="Meet our team" showYouAre={false} />
                 <section class="section section-lg wow fadeInUp">
                     <div class="container">
                         <div class="row designTextContainer row-50 row-xl-70">
@@ -655,7 +627,6 @@ const OurTeam = () => {
                         </div>
                     </div>
                 </section>
-                <CustomFooter />
             </div>
             <div className="snackbars" id="form-output-global" />
         </div>

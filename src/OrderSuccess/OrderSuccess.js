@@ -11,8 +11,6 @@ import Loader from "../Loader/Loader";
 import { useLoadingWithRefresh } from "../hooks/useLoadingWithRefresh";
 import "./order_success.css";
 import { saveContactData } from "../http/apis";
-import CustomFooter from "../components/customfooter";
-import NavigationBar from "../components/navigationbar";
 import ScrollToTop from "../components/ScrollToTop";
 import PageHeadder from "../components/PageHeadder";
 const OrderSuccess = () => {
@@ -59,7 +57,6 @@ const OrderSuccess = () => {
 				<div className="page">
 					{/* Page Header*/}
 					<section className="section page-header-1 header-section">
-						<NavigationBar />
 						{/* <PageHeadder quote="Contact Us" showYouAre={false} /> */}
 					</section>
 
@@ -84,7 +81,6 @@ const OrderSuccess = () => {
 							</p>
 						</div>
 					</div>
-					<CustomFooter />
 				</div>
 				<div className="snackbars" id="form-output-global" />
 			</div>

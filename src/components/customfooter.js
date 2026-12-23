@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { useState } from "react";
 import { Link, Redirect } from "react-router-dom";
 import { logUserOut, subscribeToNewsletter } from "../http/apis";
+import { servicesEnabled } from "../http/serviceConfig";
+import { copyrightYear } from "../showcase/siteInfo";
 import Cookies from "js-cookie";
 import { toast } from "react-toastify";
 import { ToastContainer } from "react-bootstrap";
@@ -12,19 +14,12 @@ const CustomFooter = () => {
 	const [didRedirect, setDidRedirect] = useState(false);
 
 	const handleSubscribe = async (e) => {
-		toast.success("Subscribed to newsletter", {
-			position: "top-right",
-			autoClose: 5000,
-			hideProgressBar: false,
-			closeOnClick: true,
-			pauseOnHover: true,
-			draggable: true,
-			progress: undefined,
-		});
+		e.preventDefault();
+		if (!servicesEnabled) return;
 		try {
-			e.preventDefault();
-			// await subscribeToNewsletter(email);
+			await subscribeToNewsletter(email);
 			setEmail("");
+			toast.success("Subscribed to newsletter");
 		} catch (err) {
 			toast.error("Check your internet connection", {
 				position: "top-right",
@@ -44,7 +39,7 @@ const CustomFooter = () => {
 	};
 
 	useEffect(() => {
-		if (Cookies.get("accessToken")) {
+		if (servicesEnabled && Cookies.get("accessToken")) {
 			setIsLoggedIn(true);
 		}
 	}, []);
@@ -52,8 +47,8 @@ const CustomFooter = () => {
 		<section className="section section-md-last block-footer-classic">
 			{didRedirect && <Redirect to="/" />}
 
-			<div className="block-footer-classic-wrap">
-				<div className="container">
+			{/* <div className="block-footer-classic-wrap"> */}
+				{/* <div className="container">
 					<div className="row row-50 justify-content-lg-between">
 						<div
 							className="col-md-6 col-lg-6 wow clipInLeft"
@@ -111,7 +106,7 @@ const CustomFooter = () => {
 								Time to Get Started
 							</p>
 							<p className="big text-white-50">
-								Upgrade your home to a smart home with MIBAiO!
+								Upgrade your smart home with MIBAiO!
 							</p>
 							<div className="group ot30">
 								<a
@@ -140,9 +135,11 @@ const CustomFooter = () => {
 							</div>
 						</div>
 					</div>
-				</div>
+				</div> */}
 				{/* Page Footer*/}
-				<footer className="section footer-classic footer-classic_boxed text-white-50 text">
+				{/* <footer className="section footer-classic footer-classic_boxed text-white-50 text">
+				 */}
+				 <footer className="section footer-classic footer-classic_boxed text-white-50 text">
 					<div className="hr container">
 						<hr />
 					</div>
@@ -152,11 +149,11 @@ const CustomFooter = () => {
 								<div className="col-sm-7 col-lg-3 col-xl-2">
 									<a
 										className="brand"
-										href="https://mibaio.in/index.html"
+										href="/"
 									>
 										<img
 											src="images/logo-default-96x32.png"
-											alt=""
+											alt="MIBAiO-Logo"
 											width={96}
 											height={32}
 											srcSet="images/logo-default-96x32.png 2x"
@@ -169,12 +166,11 @@ const CustomFooter = () => {
 												maxWidth: "250px",
 											}}
 										>
-											MIBAiO is the leading provider of
-											the best automation system for your
-											smarthome.
+											MIBAiO is the leading manufacturer of
+											the best home automation solutions.
 										</span>
 									</p>
-									{!isLoggedIn && (
+									{servicesEnabled && !isLoggedIn && (
 										<Link
 											to="/login"
 											className="button button-color-8 button-winona text-black wow fadeIn"
@@ -190,7 +186,7 @@ const CustomFooter = () => {
 											</div>
 										</Link>
 									)}
-									{isLoggedIn && (
+									{servicesEnabled && isLoggedIn && (
 										<div
 											className="button button-color-8 button-winona text-black wow fadeIn"
 											style={{
@@ -286,9 +282,9 @@ const CustomFooter = () => {
 												<div className="col-lg-6 col-xl-12">
 													<a
 														className="footer-anchor"
-														href="mailto:info@mibaio.in"
+														href="mailto:contact@mibaio.in"
 													>
-														info@mibaio.in
+														contact@mibaio.in
 													</a>
 												</div>
 												<div className="col-lg-6 col-xl-12">
@@ -309,11 +305,11 @@ const CustomFooter = () => {
 												/>
 												<a
 													className="link link-social-1 mdi mdi-facebook"
-													href="https://mibaio.in/#"
+													href="https://www.facebook.com/mibaio.in"
 												/>
 												<a
 													className="link link-social-1 mdi mdi-instagram"
-													href="https://mibaio.in/#"
+													href="https://www.instagram.com/mibaio.in/"
 												/>
 											</div>
 										</div>
@@ -329,14 +325,14 @@ const CustomFooter = () => {
 						<div className="container">
 							<p className="text-white-50 rights">
 								<span>©&nbsp;</span>
-								<span className="copyright-year">2024</span>
+								<span className="copyright-year">{copyrightYear}</span>
 								<span>&nbsp;</span>
 								<span>MIBAiO</span>
 								<span>.&nbsp;</span>
 								{/* <a href="https://mibaio.in/privacy-policy.html"> */}
 								<Link to="/privacyPolicy">
 									{" "}
-									Privacy Policy
+									Privacy Policy{" "}
 								</Link>
 								|
 								<Link to="/privacyPolicyApp">
@@ -367,7 +363,7 @@ const CustomFooter = () => {
                                 />
                             </a> */}
 				{/* <a href="#" id="ui-to-top" className="ui-to-top mdi mdi-chevron-up"></a> */}
-			</div>
+			{/* </div> */}
 		</section>
 	);
 };

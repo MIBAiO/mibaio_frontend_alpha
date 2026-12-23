@@ -2,8 +2,7 @@ import { useGoogleLogin } from "@react-oauth/google";
 import { useState } from "react";
 import { Link, Redirect } from "react-router-dom";
 import { Toaster, toast } from "react-hot-toast";
-import NavigationBar from "../components/navigationbar";
-import { REACT_APP_API_URL, login, loginGoogleOAuth } from "../http/apis";
+import { login, loginGoogleOAuth } from "../http/apis";
 import "../login/login.css";
 import GoogleIcon from "../assets/svg/GoogleIcon";
 
@@ -49,7 +48,6 @@ const Register = () => {
     return (
         <>
             {/* RD Navbar*/}
-            {/* <NavigationBar /> */}
             {/* {!validated && (
                 <Redirect to={{ pathname: "/validate", state: { email } }} />
             )} */}

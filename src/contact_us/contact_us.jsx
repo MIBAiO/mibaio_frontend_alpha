@@ -11,8 +11,7 @@ import Loader from "../Loader/Loader";
 import { useLoadingWithRefresh } from "../hooks/useLoadingWithRefresh";
 
 import { saveContactData } from "../http/apis";
-import CustomFooter from "../components/customfooter";
-import NavigationBar from "../components/navigationbar";
+import { servicesEnabled } from "../http/serviceConfig";
 import PageHeadder from "../components/PageHeadder";
 import WOW from "wowjs";
 import AOS from "aos";
@@ -69,7 +68,6 @@ const ContactUs = () => {
 
                 {/* Old Format
                     <section className="section page-header-1 header-section">
-                    <NavigationBar />
                     <PageHeadder quote="Contact Us" showYouAre={false} />
                 </section> */}
                 {/* <section className="breadcrumbs-custom section-gray">
@@ -93,100 +91,50 @@ const ContactUs = () => {
                         </div>
                     </div>
                 </section> */}
-                <section className="section page-header-3 header-section">
-                    <NavigationBar />
-                </section>
-                <section className="breadcrumbs-custom wow fadeInDown">
-                    <div className="breadcrumbs-custom-main bg-default">
-                        <div className="container">
-                            <div className="row justify-content-center">
-                                <div className="col-xl-9">
-                                    <h3 className="text-white breadcrumbs-custom-title">
-                                        Contact Us
-                                    </h3>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="breadcrumbs-custom-aside text-white">
-                            <ul className="breadcrumbs-custom-path">
-                                <li>
-                                    <a href="index.php">Home</a>
-                                </li>
-                                <li className="active text-white">Contact Us</li>
-                            </ul>
-                        </div>
-                    </div>
-                </section>
+                <PageHeadder quote="Contact Us" showYouAre={false} />
 
-                <section className="section section-md"
-                    data-aos="fade-up" data-aos-delay="200">
+                <section className="section section-md">
                     <div className="container">
                         <div className="row designTextContainer row-50">
-                            <div className="col-xl-5">
+                            <div className="col-12">
                                 <div className="inset-1">
                                     <h2>Our Location</h2>
-                                    <p className="big text-gray-900">
-                                        If you are living nearby, come visit us
-                                        at one of our comfortable offices.
-                                    </p>
-                                    <div className="row row-50">
-                                        <div className="col-sm-6 col-xl-12">
-                                            <p className="heading-7">
-                                                Corporate office
-                                            </p>
+                                    <div className="legacy-offices-grid">
+                                        <div className="legacy-office">
+                                            <h3 className="heading-7">Corporate office</h3>
+                                            <p className="legacy-office-closed">Permanently closed</p>
                                             <ul className="list list-style-1">
                                                 <li className="unit">
                                                     <span className="unit-left icon icon-sm text-primary mdi mdi-map-marker" />
                                                     <div className="unit-body">
-                                                        <a href="#">
+                                                        <span>
                                                             1st floor
                                                             H-Building, PICT
                                                             college, Dhankawadi,
                                                             Pune, MH, India
                                                             411043
-                                                        </a>
-                                                    </div>
-                                                </li>
-                                                <li className="unit">
-                                                    <span className="unit-left icon icon-sm text-primary mdi mdi-cellphone" />
-                                                    <div className="unit-body">
-                                                        <a href="tel:+91-9673660515">
-                                                            +91 967 366 0515
-                                                        </a>
-                                                    </div>
-                                                </li>
-                                                <li className="unit">
-                                                    <span className="unit-left icon icon-sm text-primary mdi mdi-email-outline" />
-                                                    <div className="unit-body">
-                                                        <a
-                                                            className="text-primary"
-                                                            href="mailto:info@mibaio.in"
-                                                        >
-                                                            info@mibaio.in
-                                                        </a>
+                                                        </span>
                                                     </div>
                                                 </li>
                                             </ul>
                                         </div>
-                                        <div className="col-sm-6 col-xl-12">
-                                            <p className="heading-7">
-                                                Registered office
-                                            </p>
+                                        <div className="legacy-office">
+                                            <h3 className="heading-7">Registered office</h3>
                                             <ul className="list list-style-1">
                                                 <li className="unit">
                                                     <span className="unit-left icon icon-sm text-primary mdi mdi-map-marker" />
                                                     <div className="unit-body">
-                                                        <a href="#">
+                                                        <span>
                                                             278 Mahatma society,
                                                             Kothrud, Pune, MH,
                                                             India 411038
-                                                        </a>
+                                                        </span>
                                                     </div>
                                                 </li>
                                                 <li className="unit">
                                                     <span className="unit-left icon icon-sm text-primary mdi mdi-cellphone" />
                                                     <div className="unit-body">
-                                                        <a href="tel:+91 9673660515">
+                                                        <a href="tel:+919673660515">
                                                             +91 967 366 0515
                                                         </a>
                                                     </div>
@@ -196,9 +144,9 @@ const ContactUs = () => {
                                                     <div className="unit-body">
                                                         <a
                                                             className="text-primary"
-                                                            href="mailto:support@mibaio.in"
+                                                            href="mailto:contact@mibaio.in"
                                                         >
-                                                            support@mibaio.in
+                                                            contact@mibaio.in
                                                         </a>
                                                     </div>
                                                 </li>
@@ -207,38 +155,18 @@ const ContactUs = () => {
                                     </div>
                                 </div>
                             </div>
-                            <div className="col-xl-7">
-                                <div
-                                    className="google-map-container"
-                                    data-center="9870 St Vincent Place, Glasgow, DC 45 Fr 45."
-                                    data-zoom={5}
-                                    data-styles='[{"featureType":"administrative","elementType":"labels.text.fill","stylers":[{"color":"#444444"}]},{"featureType":"administrative.locality","elementType":"labels.text.fill","stylers":[{"visibility":"simplified"}]},{"featureType":"administrative.land_parcel","elementType":"geometry.fill","stylers":[{"color":"#a6ce39"}]},{"featureType":"administrative.land_parcel","elementType":"labels.text.fill","stylers":[{"visibility":"simplified"},{"color":"#73a533"}]},{"featureType":"landscape","elementType":"all","stylers":[{"color":"#f2f2f2"}]},{"featureType":"landscape.natural.landcover","elementType":"geometry.fill","stylers":[{"color":"#73a533"}]},{"featureType":"landscape.natural.landcover","elementType":"labels.text.fill","stylers":[{"color":"#a6ce39"}]},{"featureType":"poi","elementType":"all","stylers":[{"visibility":"off"}]},{"featureType":"poi.park","elementType":"labels.text.fill","stylers":[{"color":"#73a533"}]},{"featureType":"road","elementType":"all","stylers":[{"saturation":-100},{"lightness":45}]},{"featureType":"road.highway","elementType":"all","stylers":[{"visibility":"simplified"}]},{"featureType":"road.arterial","elementType":"labels.icon","stylers":[{"visibility":"off"}]},{"featureType":"transit","elementType":"all","stylers":[{"visibility":"off"}]},{"featureType":"water","elementType":"all","stylers":[{"color":"#46bcec"},{"visibility":"on"}]},{"featureType":"water","elementType":"geometry.fill","stylers":[{"color":"#009fc3"}]},{"featureType":"water","elementType":"labels.text.fill","stylers":[{"color":"#009fc3"}]}]'
-                                    data-icon="images/gmap_marker.png"
-                                    data-icon-active="images/gmap_marker_active.png"
-                                >
-                                    <div className="google-map"> </div>
-                                    <ul className="google-map-markers">
-                                        <li
-                                            data-location="9870 St Vincent Place, Glasgow, DC 45 Fr 45."
-                                            data-description="9870 St Vincent Place, Glasgow"
-                                        />
-                                    </ul>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </section>
                 {/* Get in Touch*/}
                 <section className="section section-md bg-gray-100">
                     <div className="container">
-                        <h3 className="text-center">Get in Touch</h3>
+                        <h2 className="text-center">Get in Touch</h2>
                         <div className="row justify-content-center">
                             <div className="col-lg-11 col-xl-9">
                                 {/* RD Mailform*/}
-                                <form
-                                    className="rd-mailform rd-form"
-                                    data-form-output="form-output-global"
-                                    data-form-type="contact"
+                                {servicesEnabled ? <form
+                                    className="rd-form"
                                     onSubmit={submitContactForm}
                                 >
                                     <div className="row row-x-16 row-20 flex-column flex-md-row">
@@ -359,12 +287,11 @@ const ContactUs = () => {
                                             </div>
                                         </div>
                                     </div>
-                                </form>
+                                </form> : <p>The contact form is temporarily unavailable. Email <a href="mailto:contact@mibaio.in">contact@mibaio.in</a>.</p>}
                             </div>
                         </div>
                     </div>
                 </section>
-                <CustomFooter />
 
                 {/* <section className="section section-md-last block-footer-classic section-gray-2">
                     <div className="block-footer-classic-wrap"> */}

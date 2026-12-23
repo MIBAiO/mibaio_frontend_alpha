@@ -1,31 +1,20 @@
-name: Push-to-EC2
+name: Frontend checks
 
-on: push
+on: [push, pull_request]
 
-jobs: 
-  deploy: 
-    name: Push to EC2 Instance
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
     runs-on: ubuntu-latest
-    if: ${{ github.ref == 'refs/heads/deploy' }}
-
-    strategy:
-      matrix:
-        node-version: [16.x]
-
     steps:
-      - name: Checkout the code
-        uses: actions/checkout@v1
-      - name: use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v1
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          node-version: ${{ matrix.node-version }}
-      - run: npm i --legacy-peer-deps --force
-      - run: CI=false && npm run build --if-present
-      - name: Deploy to my EC2 instance
-        uses: easingthemes/ssh-deploy@v2.1.5
-        env:
-          SSH_PRIVATE_KEY: ${{ secrets.EC2_SSH_KEY }}
-          SOURCE: "./build/"
-          REMOTE_HOST: ${{ secrets.EC2_HOST }}
-          REMOTE_USER: ${{ secrets.EC2_USER }}
-          TARGET: ${{ secrets.EC2_TARGET }} 
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm test

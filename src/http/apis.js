@@ -1,18 +1,20 @@
 import axios from "axios";
-import { toast } from "react-toastify";
+import { apiBaseUrl, servicesEnabled } from "./serviceConfig";
 
-// export const REACT_APP_API_URL = "http://localhost:5500";
-export const REACT_APP_API_URL = "https://mibaio.in:5500";
-
-axios.defaults.withCredentials = true;
 const api = axios.create({
-	baseURL: REACT_APP_API_URL,
+	baseURL: apiBaseUrl,
 	withCredentials: true,
 	headers: {
 		"Content-type": "application/json",
 		Accept: "application/json",
-		credentials: "include",
 	},
+});
+
+api.interceptors.request.use((config) => {
+	if (!servicesEnabled) {
+		throw new Error("Online services are temporarily unavailable.");
+	}
+	return config;
 });
 
 //List of all endpoints
@@ -52,36 +54,23 @@ export { getAllOrders } from "./ordersCalls";
 
 export { saveContactData, subscribeToNewsletter } from "./miscellaneousCalls";
 
-api.interceptors.response.use(
-	(config) => {
-		return config;
-	},
-	async (error) => {
-		console.log("CALLING HEREEEEE.......");
-		const originalRequest = error.config;
-		if (
-			error.response.status === 401 &&
-			originalRequest &&
-			!originalRequest._isRetry
-		) {
-			originalRequest.isRetry = true;
-			try {
-				await axios.get(`${REACT_APP_API_URL}/api/refresh`, {
-					withCredentials: true,
-				});
+let sessionRefresh;
 
-				return api.request(originalRequest);
-			} catch (err) {
-				console.log(err.message);
-			}
-		}
-
-		if (error.response.status === 400) {
-			console.log(error.response.data.message);
-			// toast.error(error.response.data.message);
-		}
+api.interceptors.response.use(undefined, async (error) => {
+	const request = error.config;
+	if (error.response?.status !== 401 || !request || request.skipSessionRefresh) {
 		throw error;
 	}
-);
+
+	request.skipSessionRefresh = true;
+	sessionRefresh ??= api.get("/api/refresh", { skipSessionRefresh: true })
+		.finally(() => { sessionRefresh = undefined; });
+	try {
+		await sessionRefresh;
+	} catch {
+		throw error;
+	}
+	return api.request(request);
+});
 
 export default api;

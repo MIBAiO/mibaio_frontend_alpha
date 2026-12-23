@@ -20,8 +20,6 @@ import {
     getProductsInCart,
     updateCartItem,
 } from "../http/apis";
-import NavigationBar from "../components/navigationbar";
-import CustomFooter from "../components/customfooter";
 import PageHeadder from "../components/PageHeadder";
 import "./style.css"
 import { IoTrashBin, IoTrashSharp } from "react-icons/io5";

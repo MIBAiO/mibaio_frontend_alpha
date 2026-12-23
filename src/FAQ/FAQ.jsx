@@ -1,13 +1,11 @@
 import React from "react";
 import { Col, Nav, Row, Tab, Tabs } from "react-bootstrap";
-import CustomFooter from "../components/customfooter";
 import PageHeadder from "../components/PageHeadder";
 
 const FAQ = () => {
     return (
         <div className="page">
-            <section className="section page-header-1 header-section">
-                {/* <NavigationBar /> */}
+            <section className="section page-header-3 header-section">
                 <PageHeadder
                     quote="FAQ"
                     showYouAre={false}
@@ -1273,7 +1271,7 @@ const FAQ = () => {
                                                         <p>
                                                             Please write to us
                                                             at
-                                                            support@mibaio.xyz
+                                                            contact@mibaio.in
                                                             or call us at +91
                                                             96736 60515.
                                                         </p>
@@ -1679,7 +1677,6 @@ const FAQ = () => {
                     </Tab.Container>
                 </div>
             </section>
-            <CustomFooter />
         </div>
     );
 };

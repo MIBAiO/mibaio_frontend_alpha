@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from "react";
 import OtpInput from "react-otp-input";
 import { Redirect, useLocation } from "react-router-dom";
-import CustomFooter from "../components/customfooter";
-import NavigationBar from "../components/navigationbar";
 import { verifyUser } from "../http/authCalls";
 
 export const Validate = () => {
@@ -35,7 +33,6 @@ export const Validate = () => {
 	return (
 		<>
 			{verified && <Redirect to={{ pathname: "/login" }} />}
-			{/* <NavigationBar /> */}
 			<div className="section-layout-3-main">
 				<div className="section-1 text-center">
 					<div className="container">
@@ -116,7 +113,6 @@ export const Validate = () => {
 					</div>
 				</div>
 			</div>
-			{/* <CustomFooter /> */}
 		</>
 	);
 };

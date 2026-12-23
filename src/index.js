@@ -1,40 +1,19 @@
 import React from "react";
 import ReactDOM from "react-dom";
-// import './index.css';
 import App from "./App";
-import { store } from "./store";
-import { Provider } from "react-redux";
-// import './css/bootstrap.css';
-// import './css/fonts.css';
-import reportWebVitals from "./reportWebVitals";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import { GoogleOAuthProvider } from "@react-oauth/google";
+
+const { hash, pathname, search } = window.location;
+const canonicalPath = pathname.replace(/\/+$/, "") || "/";
+if (pathname === "/" && /^#\/(?:[A-Za-z0-9_]|[?#]|$)/.test(hash)) {
+	const legacyUrl = new URL(hash.slice(1), window.location.origin);
+	const query = legacyUrl.search || search;
+	const legacyPath = legacyUrl.pathname.replace(/\/+$/, "") || "/";
+	window.history.replaceState(window.history.state, "", legacyPath + query + legacyUrl.hash);
+} else if (canonicalPath !== pathname) {
+	window.history.replaceState(window.history.state, "", window.location.origin + canonicalPath + search + hash);
+}
 
 ReactDOM.render(
-	<GoogleOAuthProvider clientId="640213126047-mu94j9q46gbajonino9lcudcu2ha02ek.apps.googleusercontent.com">
-		<React.StrictMode>
-			<Provider store={store}>
-				<App />
-				<ToastContainer
-					position="top-right"
-					autoClose={5000}
-					hideProgressBar={false}
-					newestOnTop={false}
-					closeOnClick
-					rtl={false}
-					pauseOnFocusLoss
-					draggable
-					pauseOnHover
-					theme="dark"
-				/>
-			</Provider>
-		</React.StrictMode>
-	</GoogleOAuthProvider>,
+	<React.StrictMode><App /></React.StrictMode>,
 	document.getElementById("root")
 );
-
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();

@@ -2,7 +2,6 @@
 import { Toaster, toast } from "react-hot-toast";
 import { Redirect } from "react-router-dom";
 import React, { useEffect, useRef, useState } from "react";
-import NavigationBar from "../components/navigationbar";
 import {
     getShippingDetails,
     getAllShippingDetails,

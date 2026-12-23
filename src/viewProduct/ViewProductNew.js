@@ -1,4 +1,5 @@
 //import React from "react";
+import { servicesEnabled } from "../http/serviceConfig";
 import { useEffect, useState, useRef } from "react";
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
@@ -6,6 +7,7 @@ import { addModel1, removeModel1 } from "../store/cartSlice";
 import { Link, Redirect, useLocation } from "react-router-dom";
 import "./reviews.css";
 import { HiOutlineTruck } from "react-icons/hi";
+import x4s from "../home/X4S-on-wall.png";
 
 import { Navbar, Nav, Container, NavDropdown, Button, Toast } from "react-bootstrap";
 // import { Link } from 'react-router-dom'
@@ -16,20 +18,12 @@ import Magnifier from "react-magnifier";
 import Carousel from "react-bootstrap/Carousel";
 // import Magnifier from "react-magnifier";
 import ReactImageMagnify from "react-image-magnify";
-import {
-    GlassMagnifier,
-    MOUSE_ACTIVATION,
-    PictureInPictureMagnifier,
-    TOUCH_ACTIVATION,
-} from "react-image-magnifiers";
 import { addProductToCart } from "../http/apis";
 import { createSerializableStateInvariantMiddleware } from "@reduxjs/toolkit";
 
 import { faPlus, fas, faMinus } from "@fortawesome/free-solid-svg-icons";
 import { IoCloseCircle } from "react-icons/io5";
 import { library } from "@fortawesome/fontawesome-svg-core";
-import NavigationBar from "../components/navigationbar";
-import CustomFooter from "../components/customfooter";
 import { toast, Toaster } from "react-hot-toast";
 import "./style.css";
 import WOW from "wowjs";
@@ -46,9 +40,9 @@ const ViewProductNew = (props) => {
         }).init();
 
         const pin = localStorage.getItem("pincode");
-        if (pin) {
+        if (servicesEnabled && pin) {
             setPincode(pin);
-            getEstDate();
+            getEstDate(pin);
         }
     }, []);
 
@@ -69,21 +63,22 @@ const ViewProductNew = (props) => {
     };
 
 
-    const getEstDate = async () => {
-        const res = await getShippingServiablity({ pincode });
-
-        console.log(res.data.data.data.available_courier_companies[0].etd);
-
-        setEstimatingDate(res.data.data.data.available_courier_companies[0].etd);
+    const getEstDate = async (deliveryPin = pincode) => {
+        try {
+            const { data } = await getShippingServiablity({ pincode: deliveryPin });
+            setEstimatingDate(data?.data?.data?.available_courier_companies?.[0]?.etd || "Unavailable");
+        } catch {
+            setEstimatingDate("Unavailable");
+        }
     }
 
-    //Handle  click on chnage
+    //Handle  click on change
 
 
     const [productImages, setProductImages] = useState([
-        "images/product1/whiteFront600x600.png",
-        "images/product1/whiteLeft600x600.png",
-        "images/product1/whiteRight600x600.png",
+        "images/product2/white-front.png",
+        "images/product2/white-lhsp.png",
+        "images/product2/white-rhsp-1.png",
 
     ]);
 
@@ -172,12 +167,12 @@ const ViewProductNew = (props) => {
                 break;
             case "blue":
                 setProductImages((_) => [
-                    "images/product1/BlueFront600x600.png",
-                    "images/product1/BlueLeft600x600.png",
-                    "images/product1/BlueRight600x600.png",
-                    "images/product1/Blue600x600.png",
+                    "images/product2/black-front.png",
+                    "images/product2/white-lhsp.png",
+                    "images/product2/white-rhsp-1.png",
+                    "images/product2/white-front.png",
                 ]);
-                setCurrentlyViewing("images/product1/BlueFront600x600.png");
+                setCurrentlyViewing("images/product2/black-front.png");
                 break;
             case "black":
                 setProductImages((_) => [
@@ -250,14 +245,12 @@ const ViewProductNew = (props) => {
             {isNotLoggedIn && <Redirect to="/login" />}
 
             {/* Product Page */}
-            <NavigationBar />
             <div className="container-fluid product-page">
                 <div className="container mx-auto my-3">
-                    {/* 2 Sectiobns */}
+                    {/* 2 Sections */}
                     <div className="row">
                         <div className={"col-md-6  pt-5"}>
                             <div className="text-mobile d-none d-md-block">
-
                                 <h3 className="product-heading">
                                     Xtension 4S
                                 </h3>
@@ -268,7 +261,7 @@ const ViewProductNew = (props) => {
                                 </div>
                                 <div className="product-price my-5">
                                     <h5 className="price">MRP ₹5499.00</h5>
-                                    <p>Inclusive of all taxes</p>
+                                    <p>Incl. all taxes</p>
                                 </div>
                             </div>
                             <div className="product-color">
@@ -321,7 +314,7 @@ const ViewProductNew = (props) => {
                                 </div>
                             </div>
 
-                            <div className="product-delivery mt-5">
+                            {servicesEnabled && <div className="product-delivery mt-5">
                                 <h6><HiOutlineTruck size={24} />Delivery</h6>
                                 <div className="product-delivery-pin d-flex align-items-center">
                                     <p>Delivers to <span class="text-primary">{pincode}</span> </p>
@@ -336,13 +329,9 @@ const ViewProductNew = (props) => {
                                         </div> : ''
                                 }
 
-                                <b>Get it by - {esitimatingDate} </b>
-                            </div>
-                            <button className="btn-product"
-                                data-toggle="modal"
-                                data-target="#dealsModal">
-                                Add to Cart
-                            </button>
+                                {esitimatingDate && <b>Estimated delivery: {esitimatingDate}</b>}
+                            </div>}
+                            <a className="btn-product" href="https://wa.me/919834163593?text=Hi%20I'm%20interested%20to%20purchase%20Xtension4S">Ask on WhatsApp</a>
 
                             {/* MODAL================================================================== */}
                             {/* Overlays */}
@@ -549,8 +538,8 @@ const ViewProductNew = (props) => {
                                     <div
                                         className="small-img-col"
                                         style={{
-                                            border: "1px solid #000",
-                                            borderRadius: 20,
+                                            border: "0.5px solid #000",
+                                            borderRadius: 5,
                                             padding: 10,
                                             cursor: "pointer",
                                             margin: "5px",
@@ -576,8 +565,8 @@ const ViewProductNew = (props) => {
                     </div>
                     <div className="product-info mt-5">
                         <h5 className="">Product Info</h5>
-                        <p>MIBAiO 4S is a IoT smart device which upgrades the abilities of upto 4 pre-existing electrical appliances
-                            eg. lights, fan etc to be fully operated and automated using our App across the world!</p>
+                        <p>Xtension 4S is a IoT smart switch converter which upgrades the abilities of upto 4 existing electrical appliances
+                            eg. lights, fan etc to be fully operated and automated using old switches + our App across the world!</p>
                     </div>
                     <div className="product-features-card mt-3">
                         <h5>Features</h5>
@@ -658,6 +647,9 @@ const ViewProductNew = (props) => {
                         // autoPlay="true"
                         muted="true"
                     ></video>
+                    <img src ={x4s} style={{width: "100%", marginTop: "-7%"}} data-aos-offset="100"
+                                    data-aos-duration="900"
+                                    data-aos="fade-up"></img>
                     <div className="container">
                         <div className="row row-50 justify-content-xl-between align-items-center">
                             <div
@@ -680,7 +672,7 @@ const ViewProductNew = (props) => {
                                             appliance(s) to run at a
                                             specified time or set a timer to
                                             turn on/off your appliance(s)
-                                            automatically. eg:
+                                            automatically.
                                         </p>
                                     </div>
                                     <blockquote className="quote-light">
@@ -689,18 +681,18 @@ const ViewProductNew = (props) => {
                                                 <li>
                                                     Switch ON your
                                                     Mandir/outdoor lights
-                                                    every eveing at 6:15pm
+                                                    every evening at 6:15pm
                                                     and switch OFF outdoor light at
                                                     7am
                                                 </li>
                                                 <li>
-                                                    Switch OFF TV/STB every
+                                                    Switch OFF TV every
                                                     night at 11:00pm
                                                 </li>
                                                 <li>
                                                     Set up timings of light
                                                     and fan in kids/elderly
-                                                    rooms
+                                                    rooms ♿
                                                 </li>
                                             </ul>
                                         </div>
@@ -815,8 +807,7 @@ const ViewProductNew = (props) => {
                                                 </li>
                                                 <li>
                                                     Works with leading voice
-                                                    assistants like Alexa,
-                                                    Siri and Google Voice.
+                                                    assistants like Alexa.
                                                 </li>
                                             </ul>
                                         </div>
@@ -893,6 +884,7 @@ const ViewProductNew = (props) => {
                                     <img
                                         src="images/star.svg"
                                         className="_1wB99o"
+                                        alt="Review"
                                     />
                                 </div>
                                 &nbsp; Vinod Tawde &nbsp;{" "}
@@ -926,118 +918,14 @@ const ViewProductNew = (props) => {
                             <div className="t-ZTKy">
                                 <div>
                                     <div className="">
-                                        Excellent Home Automation product in this price range.
-                                        Value for money.. excellent build
-                                        quality.. Aesthetic look.. ideal for any
-                                        switchboard.. works without Internet too!!
+                                        Excellent Home Automation product price should be around 4K.
+                                        Overall, value for money. Ideal for my home
+                                        switchboard. Can control with Alexa and works without Internet too!!
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    {/* <Carousel
-							controls={false}
-							indicators={false}
-							interval={2000}
-							draggable={true}
-							slide={true}
-						>
-							<Carousel.Item>
-								<blockquote className="quote-classic">
-									<img
-										className="quote-classic-avatar"
-										src="images/testimonials-1-102x102.jpg"
-										alt="Customer profile image"
-										width="102"
-										height="102"
-									/>
-									<div className="quote-classic-text">
-										<p>
-											With MIBAiO installed at my
-											restaurant, I am tension free of all
-											the hassels as I have the real time
-											status of my connected appliances on
-											my phone screen. Best part is, I can
-											control my restaurant lights and
-											fans without replacing them from
-											anywhere in the world!
-										</p>
-									</div>
-
-									<div className="quote-classic-meta">
-										<cite className="quote-classic-cite">
-											Mr. Prasad S
-										</cite>
-										<p className="quote-classic-position">
-											Restaurant Owner
-										</p>
-									</div>
-								</blockquote>
-							</Carousel.Item>
-							<Carousel.Item>
-								<blockquote className="quote-classic">
-									<img
-										className="quote-classic-avatar"
-										src="images/testimonials-2-102x102.jpg"
-										alt="Customer profile image"
-										width="102"
-										height="102"
-									/>
-
-									<div className="quote-classic-text">
-										<p>
-											The Voice control feature is really
-											helpful for my mother-in-law who is
-											on a wheelchair! Setting up lights
-											and scenes with 1 tap whenever
-											guests arrive at my house puts a
-											futuristic tech impression! 😎
-										</p>
-									</div>
-
-									<div className="quote-classic-meta">
-										<cite className="quote-classic-cite">
-											Mrs. Swati K
-										</cite>
-										<p className="quote-classic-position">
-											House Maker
-										</p>
-									</div>
-								</blockquote>
-							</Carousel.Item>
-							<Carousel.Item>
-								<blockquote className="quote-classic">
-									<img
-										className="quote-classic-avatar"
-										src="images/testimonials-3-102x102.jpg"
-										alt="Customer profile image"
-										width="102"
-										height="102"
-									/>
-									<div className="quote-classic-text">
-										<p>
-											As promised, Xtension 4S has
-											upgraded my lifestyle. I like the
-											automatic scheduling feature which
-											runs exactly at time set which
-											reduces my effort and delivers me a
-											delightful experience!
-											<br />
-											Kudos to MIBAiO team!!
-										</p>
-									</div>
-
-									<div className="quote-classic-meta">
-										<cite className="quote-classic-cite">
-											Ms. Ankita R
-										</cite>
-										<p className="quote-classic-position">
-											Working Professional
-										</p>
-									</div>
-								</blockquote>
-							</Carousel.Item>
-						</Carousel> */}
                 </div>
             </div >
 
@@ -1048,7 +936,6 @@ const ViewProductNew = (props) => {
             {/* ================================================================================================ */}
 
             {/* Subscribe to Get Notified!*/}
-            <CustomFooter />
 
         </>
 
@@ -1057,57 +944,3 @@ const ViewProductNew = (props) => {
 
 export default ViewProductNew;
 
-
-// import React, { useState, useRef } from 'react';
-// import ViewProduct from './ViewProduct';
-
-// function ViewProductNew() {
-//     const closeModal = React.useRef(false);
-
-//     return (
-//         <div>
-
-//             <div
-//                 class="modal fade"
-//                 id="exampleModal"
-//                 tabindex="-1"
-//                 role="dialog"
-//                 aria-labelledby="exampleModalLabel"
-//                 aria-hidden="true"
-//             >
-//                 <div
-//                     class="modal-dialog"
-//                     role="document"
-//                 >
-//                     <div class="modal-content">
-//                         <div class="modal-body">
-//                             <h1>Hii</h1>
-//                         </div>
-//                         <button
-//                             ref={closeModal}
-//                             style={{
-//                                 visibility: "hidden",
-//                             }}
-//                         ></button>
-//                     </div>
-//                 </div>
-//             </div>
-
-//             <button
-//                 type="submit"
-//                 defaultValue="Place My Order"
-//                 className="btn w-40"
-//                 data-toggle="modal"
-//                 data-target="#exampleModal"
-//             // onClick={saveData}
-//             >
-
-
-
-//                 "Proceed"
-//             </button>
-//         </div>
-//     );
-// }
-
-// export default ViewProductNew;

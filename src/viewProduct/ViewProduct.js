@@ -14,12 +14,6 @@ import Magnifier from "react-magnifier";
 import Carousel from "react-bootstrap/Carousel";
 // import Magnifier from "react-magnifier";
 import ReactImageMagnify from "react-image-magnify";
-import {
-	GlassMagnifier,
-	MOUSE_ACTIVATION,
-	PictureInPictureMagnifier,
-	TOUCH_ACTIVATION,
-} from "react-image-magnifiers";
 import { addProductToCart } from "../http/apis";
 import { createSerializableStateInvariantMiddleware } from "@reduxjs/toolkit";
 

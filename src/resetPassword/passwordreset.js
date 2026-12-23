@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { Redirect, useLocation } from "react-router-dom";
-import NavigationBar from "../components/navigationbar";
 import { passwordReset } from "../http/apis";
 
 const PasswordReset = () => {
@@ -59,7 +58,7 @@ const PasswordReset = () => {
 			setAlertType("alert-success");
 			setError("Password Reset Successfully");
 			setTimeout(() => {
-				window.location.replace("https://mibaio.in/#/login");
+				window.location.replace("/login");
 			}, 3000);
 		} catch (err) {
 			setAlertType("alert-danger");
@@ -100,7 +99,6 @@ const PasswordReset = () => {
 	return (
 		<>
 			{redirect && <Redirect to="/" />}
-			<NavigationBar />
 			<div className="section-layout-3-main">
 				<div className="section-1 text-center">
 					<div className="container">

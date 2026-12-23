@@ -1,0 +1,257 @@
+[
+  {
+    "source": "/our_team",
+    "target": "/about_us",
+    "status": "301"
+  },
+  {
+    "source": "/our-team",
+    "target": "/about_us",
+    "status": "301"
+  },
+  {
+    "source": "/Xtension4C/",
+    "target": "/Xtension4C",
+    "status": "301"
+  },
+  {
+    "source": "/Xtension4C",
+    "target": "/_pages/Xtension4C.html",
+    "status": "200"
+  },
+  {
+    "source": "/SmartRemote/",
+    "target": "/SmartRemote",
+    "status": "301"
+  },
+  {
+    "source": "/SmartRemote",
+    "target": "/_pages/SmartRemote.html",
+    "status": "200"
+  },
+  {
+    "source": "/MotionSensor/",
+    "target": "/MotionSensor",
+    "status": "301"
+  },
+  {
+    "source": "/MotionSensor",
+    "target": "/_pages/MotionSensor.html",
+    "status": "200"
+  },
+  {
+    "source": "/about_us/",
+    "target": "/about_us",
+    "status": "301"
+  },
+  {
+    "source": "/about_us",
+    "target": "/_pages/about_us.html",
+    "status": "200"
+  },
+  {
+    "source": "/careers/",
+    "target": "/careers",
+    "status": "301"
+  },
+  {
+    "source": "/careers",
+    "target": "/_pages/careers.html",
+    "status": "200"
+  },
+  {
+    "source": "/contact_us/",
+    "target": "/contact_us",
+    "status": "301"
+  },
+  {
+    "source": "/contact_us",
+    "target": "/_pages/contact_us.html",
+    "status": "200"
+  },
+  {
+    "source": "/faq/",
+    "target": "/faq",
+    "status": "301"
+  },
+  {
+    "source": "/faq",
+    "target": "/_pages/faq.html",
+    "status": "200"
+  },
+  {
+    "source": "/privacyPolicy/",
+    "target": "/privacyPolicy",
+    "status": "301"
+  },
+  {
+    "source": "/privacyPolicy",
+    "target": "/_pages/privacyPolicy.html",
+    "status": "200"
+  },
+  {
+    "source": "/privacyPolicyApp/",
+    "target": "/privacyPolicyApp",
+    "status": "301"
+  },
+  {
+    "source": "/privacyPolicyApp",
+    "target": "/_pages/privacyPolicyApp.html",
+    "status": "200"
+  },
+  {
+    "source": "/returnnrefund/",
+    "target": "/returnnrefund",
+    "status": "301"
+  },
+  {
+    "source": "/returnnrefund",
+    "target": "/_pages/returnnrefund.html",
+    "status": "200"
+  },
+  {
+    "source": "/register",
+    "target": "/_pages/services.html",
+    "status": "200"
+  },
+  {
+    "source": "/emailreg",
+    "target": "/_pages/services.html",
+    "status": "200"
+  },
+  {
+    "source": "/login",
+    "target": "/_pages/services.html",
+    "status": "200"
+  },
+  {
+    "source": "/request_reset_password",
+    "target": "/_pages/services.html",
+    "status": "200"
+  },
+  {
+    "source": "/view",
+    "target": "/_pages/services.html",
+    "status": "200"
+  },
+  {
+    "source": "/viewnew",
+    "target": "/_pages/services.html",
+    "status": "200"
+  },
+  {
+    "source": "/passwordReset",
+    "target": "/_pages/services.html",
+    "status": "200"
+  },
+  {
+    "source": "/validate",
+    "target": "/_pages/services.html",
+    "status": "200"
+  },
+  {
+    "source": "/review",
+    "target": "/_pages/services.html",
+    "status": "200"
+  },
+  {
+    "source": "/success",
+    "target": "/_pages/services.html",
+    "status": "200"
+  },
+  {
+    "source": "/cart",
+    "target": "/_pages/services.html",
+    "status": "200"
+  },
+  {
+    "source": "/checkout",
+    "target": "/_pages/services.html",
+    "status": "200"
+  },
+  {
+    "source": "/checkoutnew",
+    "target": "/_pages/services.html",
+    "status": "200"
+  },
+  {
+    "source": "/address",
+    "target": "/_pages/services.html",
+    "status": "200"
+  },
+  {
+    "source": "/revieworder",
+    "target": "/_pages/services.html",
+    "status": "200"
+  },
+  {
+    "source": "/paynew",
+    "target": "/_pages/services.html",
+    "status": "200"
+  },
+  {
+    "source": "/product_details",
+    "target": "/_pages/services.html",
+    "status": "200"
+  },
+  {
+    "source": "/orders",
+    "target": "/_pages/services.html",
+    "status": "200"
+  },
+  {
+    "source": "/xtension4c",
+    "target": "/Xtension4C",
+    "status": "301"
+  },
+  {
+    "source": "/xtension4c/",
+    "target": "/Xtension4C",
+    "status": "301"
+  },
+  {
+    "source": "/smartremote",
+    "target": "/SmartRemote",
+    "status": "301"
+  },
+  {
+    "source": "/smartremote/",
+    "target": "/SmartRemote",
+    "status": "301"
+  },
+  {
+    "source": "/motionsensor",
+    "target": "/MotionSensor",
+    "status": "301"
+  },
+  {
+    "source": "/motionsensor/",
+    "target": "/MotionSensor",
+    "status": "301"
+  },
+  {
+    "source": "/privacypolicy",
+    "target": "/privacyPolicy",
+    "status": "301"
+  },
+  {
+    "source": "/privacypolicy/",
+    "target": "/privacyPolicy",
+    "status": "301"
+  },
+  {
+    "source": "/privacypolicyapp",
+    "target": "/privacyPolicyApp",
+    "status": "301"
+  },
+  {
+    "source": "/privacypolicyapp/",
+    "target": "/privacyPolicyApp",
+    "status": "301"
+  },
+  {
+    "source": "/<*>",
+    "target": "/404.html",
+    "status": "404"
+  }
+]
